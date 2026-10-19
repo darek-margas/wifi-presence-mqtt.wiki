@@ -47,6 +47,7 @@ Passwords never appear in these messages. `docker compose run --rm wifi-presence
 | `MQTT broker ... unreachable; retrying` | The broker is down or the address, port or login is wrong. Presence is still tracked meanwhile; everything is republished on reconnect. |
 | `Instant arrivals for <id> paused (...)` | The access point's change feed dropped; polling every interval goes on and it reconnects by itself. |
 | `Cannot save state to /data/state.json (Permission denied)` | `/data` isn't writable for the bridge's user; see [Installation](Installation#data-and-permissions). Visits won't survive a restart until fixed. |
+| `Instant arrivals for <id> paused (cannot listen for SNMP traps on UDP port 162: ...)` | D-Link: the trap port can't be opened (in use, or the capability dropped); see [Installation](Installation#d-link-dap-instant-arrivals-snmp-traps). |
 | `Clearing topics of removed devices ...` | Devices or access points were removed from the configuration; their topics are cleared. |
 
 ## A device never shows home

@@ -71,6 +71,29 @@ Watch what it publishes:
 docker compose exec mosquitto mosquitto_sub -v -t 'wifi-presence/#'
 ```
 
+## D-Link DAP instant arrivals (SNMP traps)
+
+A D-Link DAP reports a client joining with an SNMP trap to UDP port 162, which the
+bridge listens on. On the DAP (**Advanced Settings → SNMP**): trap status enabled, trap
+server IP = the address of the machine running the bridge.
+
+- **Compose with its own network** (the example above): publish the port,
+  `ports: ["162:162/udp"]`. Docker keeps the DAP's address as the sender, which the bridge
+  checks against the configured DAPs.
+- **`network_mode: host`**: nothing to publish.
+- **Not privileged**: opening port 162 needs only the `NET_BIND_SERVICE` capability,
+  which Docker gives a container by default; the bridge keeps that one when it drops
+  root and nothing else. If your setup drops it (`cap_drop: [ALL]`), add it back with
+  `cap_add: [NET_BIND_SERVICE]`, or use `SNMP_TRAP_PORT=1162` with `ports:
+  ["162:1162/udp"]`.
+- If something on the host already uses UDP 162 (`snmptrapd`), the bridge logs
+  *Instant arrivals for … paused (cannot listen for SNMP traps on UDP port 162: Address
+  in use)* and polling goes on.
+
+With `LOG_LEVEL=debug` every trap received is logged in full (sender, enterprise, trap
+number, variables). The integration's wiki has what the DAP's traps mean:
+[D-Link DAP](https://github.com/darek-margas/wifi-association-presence/wiki/D-Link-DAP#instant-arrivals-snmp-traps-0110-beta).
+
 ## With a broker you already have
 
 Leave out the `mosquitto` service and `depends_on`, and point the bridge at your broker
