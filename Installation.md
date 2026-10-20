@@ -3,7 +3,8 @@ and `arm64` (a Raspberry Pi 4 or 5 is plenty). Tags: `beta` (the latest beta), `
 (the latest release, once there is one), and each version (`0.1.0b3`).
 
 It needs a network path to the access points (SSH port 22, or SNMP 161 for Cisco over
-SNMP) and to an MQTT broker. It opens no ports itself.
+SNMP and TP-Link EAP) and to an MQTT broker. It opens no ports itself, except UDP 162
+for D-Link DAP instant arrivals (see below).
 
 ## With Docker Compose
 

@@ -11,8 +11,8 @@ from the shared library
 [wifi-ap-associations](https://github.com/darek-margas/wifi-ap-associations).
 
 **Status:** beta. Supported access points: OpenWrt, MikroTik RouterOS (also CAPs via
-CAPsMAN), D-Link DAP, Cisco Catalyst 9800 (SSH or SNMP). UniFi and TP-Link Omada are
-planned.
+CAPsMAN), D-Link DAP, Cisco Catalyst 9800 (SSH or SNMP), and standalone TP-Link EAP
+(SNMP, experimental). UniFi and TP-Link Omada through a controller are planned.
 
 ## Pages
 
@@ -32,7 +32,8 @@ planned.
   wiki, e.g. [OpenWrt](https://github.com/darek-margas/wifi-association-presence/wiki/OpenWrt),
   [MikroTik](https://github.com/darek-margas/wifi-association-presence/wiki/MikroTik-RouterOS),
   [Cisco 9800](https://github.com/darek-margas/wifi-association-presence/wiki/Cisco-Catalyst-9800),
-  [D-Link DAP](https://github.com/darek-margas/wifi-association-presence/wiki/D-Link-DAP).
+  [D-Link DAP](https://github.com/darek-margas/wifi-association-presence/wiki/D-Link-DAP),
+  [TP-Link EAP](https://github.com/darek-margas/wifi-association-presence/wiki/TP-Link-EAP).
   The access point side is the same for the bridge.
 - [Issues](https://github.com/darek-margas/wifi-presence-mqtt/issues): bugs and
   questions.
