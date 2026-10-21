@@ -93,7 +93,7 @@ server IP = the address of the machine running the bridge.
 
 With `LOG_LEVEL=debug` every trap received is logged in full (sender, enterprise, trap
 number, variables). The integration's wiki has what the DAP's traps mean:
-[D-Link DAP](https://github.com/darek-margas/wifi-association-presence/wiki/D-Link-DAP#instant-arrivals-snmp-traps-0110-beta).
+[D-Link DAP](https://github.com/darek-margas/wifi-association-presence/wiki/D-Link-DAP#instant-arrivals-snmp-traps).
 
 ## With a broker you already have
 
