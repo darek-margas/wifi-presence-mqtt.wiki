@@ -11,8 +11,9 @@ from the shared library
 [wifi-ap-associations](https://github.com/darek-margas/wifi-ap-associations).
 
 **Status:** beta. Supported access points: OpenWrt, MikroTik RouterOS (also CAPs via
-CAPsMAN), D-Link DAP, Cisco Catalyst 9800 (SSH or SNMP), and standalone TP-Link EAP
-(SNMP, experimental). UniFi and TP-Link Omada through a controller are planned.
+CAPsMAN), D-Link DAP, Cisco Catalyst 9800 (SSH or SNMP), UniFi and TP-Link Omada
+(through their controllers), and standalone TP-Link EAP (SNMP). Omada and the EAP are
+experimental.
 
 ## Pages
 
