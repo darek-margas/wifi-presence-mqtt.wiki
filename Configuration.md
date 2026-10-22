@@ -139,8 +139,8 @@ devices:
 
 Off by default. Departures normally wait for the grace period, because phones leave
 Wi-Fi and come back all the time. With `FAST_DEPARTURE=60`, when an access point reports
-that a client left it (OpenWrt, D-Link DAP; MikroTik doesn't report it), a device missing
-from it in the next poll is away 60 s after the report instead of after the grace
+that a client left it (OpenWrt, D-Link DAP and UniFi do; MikroTik, Cisco and TP-Link
+don't, so it changes nothing for them), a device missing from it in the next poll is away 60 s after the report instead of after the grace
 period. The report doesn't say which client left, so a device that drops off for longer
 than that and comes back (power saving, a reconnect) shows away in between. Keep it well
 above how long your devices drop off (`short_drops_today` in the attributes shows how
