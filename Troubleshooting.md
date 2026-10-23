@@ -62,3 +62,22 @@ Passwords never appear in these messages. `docker compose run --rm wifi-presence
 The phone dropped off Wi-Fi for longer than the grace period (deep sleep, a coverage
 gap). Raise `GRACE_PERIOD` (300-600 s is common), and check `short_drops_today` in the
 attributes: frequent drops point to a coverage hole or aggressive power saving.
+
+## Departures take longer than the grace period
+
+A device counts as away once it has been **missing from the access point's list** for
+the grace period. When it leaves properly (Wi-Fi turned off, or switched to another
+network), it disassociates and drops off the list at once, and away comes after the
+grace period plus up to one poll (`POLL_INTERVAL`, a minute): 3-4 minutes with the default `GRACE_PERIOD` of 180 s.
+
+A phone that **walks out of range** says nothing. The access point keeps listing it
+until its own inactivity timeout runs out, often around 5 minutes, and the grace period
+only starts after that. So walking away can show as away 5-10 minutes later, depending on
+the access point, even with a short grace period.
+
+To tell the two apart, turn Wi-Fi off on the phone at home and time how long until it
+shows away: that is the grace period plus up to a minute. If walking away takes much
+longer, the access point is holding on to the client. Some access points have a client
+inactivity (idle timeout) setting that shortens it. [Fast departure](Configuration#fast-departure)
+helps where the access point reports clients leaving, as it does when it finally drops
+one.
