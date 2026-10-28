@@ -65,7 +65,7 @@ access_points:
 | `dlink_dap_ssh` | `host`, `port` (22), `username`, `password` | D-Link DAP access points (SSH console). Signal in %. Instant arrivals through SNMP traps (set the DAP's trap server to the bridge's host). |
 | `cisco_wlc_ssh` | `host`, `port` (22), `username`, `password`, `ap_name` | One entry per AP of a Catalyst 9800 controller, with the controller's address. |
 | `cisco_wlc_snmp` | `host`, `port` (161), `ap_name`, `snmp_version` (`v2c`), `community`; or for v3 `username`, `auth_key`, `auth_protocol`, `priv_key`, `priv_protocol` | The same over SNMP. |
-| `tplink_eap_snmp` | `host`, `port` (161), `snmp_version` (`v2c`), `community`; or for v3 `username`, `auth_key`, `auth_protocol`, `priv_key`, `priv_protocol` | TP-Link EAP running standalone (no Omada controller), **experimental** (0.1.0b5). Presence and which AP only: no SSID, band or signal. |
+| `tplink_eap_snmp` | `host`, `port` (161), `snmp_version` (`v2c`), `community`; or for v3 `username`, `auth_key`, `auth_protocol`, `priv_key`, `priv_protocol` | TP-Link EAP running standalone (no Omada controller), Presence and which AP only: no SSID, band or signal. |
 | `unifi_network` | `host`, `port` (443), `username`, `password`, `site` (`default`), `verify_ssl` (`no`), `ap_mac` | One entry per UniFi AP, all with the controller's address and a local account (8443 for a self-hosted Network application); `ap_mac` is the AP's MAC as the controller shows it. Entries of one controller share one login. Instant arrivals from the controller's events. |
 | `omada_network` | `host`, `port` (443), `username`, `password`, `site` (`Default`), `verify_ssl` (`no`), `ap_mac` | One entry per EAP of an Omada controller (version 5 or later; 8043 for the software controller), **experimental**. |
 

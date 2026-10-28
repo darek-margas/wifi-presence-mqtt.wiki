@@ -12,8 +12,7 @@ from the shared library
 
 **Status:** beta. Supported access points: OpenWrt, MikroTik RouterOS (also CAPs via
 CAPsMAN), D-Link DAP, Cisco Catalyst 9800 (SSH or SNMP), UniFi and TP-Link Omada
-(through their controllers), and standalone TP-Link EAP (SNMP). Omada and the EAP are
-experimental.
+(through their controllers), and standalone TP-Link EAP (SNMP). Omada is experimental.
 
 ## Pages
 
