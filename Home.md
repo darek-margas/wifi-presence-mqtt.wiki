@@ -10,7 +10,7 @@ away are the same as the Home Assistant integration
 from the shared library
 [wifi-ap-associations](https://github.com/darek-margas/wifi-ap-associations).
 
-**Status:** beta. Supported access points: OpenWrt, MikroTik RouterOS (also CAPs via
+**Status:** released (0.1.0). Supported access points: OpenWrt, MikroTik RouterOS (also CAPs via
 CAPsMAN), D-Link DAP, Cisco Catalyst 9800 (SSH or SNMP), UniFi and TP-Link Omada
 (through their controllers), and standalone TP-Link EAP (SNMP). Omada is experimental.
 

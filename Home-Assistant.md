@@ -46,7 +46,8 @@ does the same inside Home Assistant, with the same rules:
 | | Integration | Bridge with discovery |
 |---|---|---|
 | Setup | in Home Assistant's UI | a container and a YAML file |
-| Access point types | also UniFi (through Home Assistant's UniFi integration) and TP-Link Omada | not yet |
+| Access point types | the same | the same |
+| Instant arrivals from D-Link DAPs | traps to Home Assistant | traps to the bridge's host |
 | Area | from the access point's device in Home Assistant | from the configuration |
 | Other consumers (Node-RED, openHAB) | no | the same topics |
 | Runs on | the Home Assistant host | any machine that reaches the access points |
@@ -54,3 +55,8 @@ does the same inside Home Assistant, with the same rules:
 Use the bridge when Home Assistant isn't the only consumer, or the access points are
 only reachable from another machine. Don't track the same devices with both: you'd get
 two trackers per device.
+
+Both were run side by side for the 0.1.0 release (five D-Link DAPs, five tracked
+devices, the bridge's devices renamed so the two sets of trackers didn't collide): every
+tracker, access point, area and client count matched. A DAP polled by both sees twice
+the SSH logins in its log.

@@ -1,6 +1,6 @@
 The bridge is a container image, `ghcr.io/darek-margas/wifi-presence-mqtt`, for `amd64`
-and `arm64` (a Raspberry Pi 4 or 5 is plenty). Tags: `beta` (the latest beta), `latest`
-(the latest release, once there is one), and each version (`0.1.0b3`).
+and `arm64` (a Raspberry Pi 4 or 5 is plenty). Tags: `latest` (the latest release), `beta`
+(the latest beta, for testing what comes next), and each version (`0.1.0`).
 
 It needs a network path to the access points (SSH port 22, or SNMP 161 for Cisco over
 SNMP and TP-Link EAP) and to an MQTT broker. It opens no ports itself, except UDP 162
@@ -15,7 +15,7 @@ One folder, three files.
 ```yaml
 services:
   wifi-presence:
-    image: ghcr.io/darek-margas/wifi-presence-mqtt:beta
+    image: ghcr.io/darek-margas/wifi-presence-mqtt:latest
     restart: unless-stopped
     env_file: .env
     volumes:
@@ -116,7 +116,7 @@ certificate mounted next to the configuration.
 ## With plain Docker
 
 ```bash
-docker run -d --name wifi-presence --restart unless-stopped --env-file .env -v "$PWD/config.yaml:/config/config.yaml:ro" -v "$PWD/data:/data" ghcr.io/darek-margas/wifi-presence-mqtt:beta
+docker run -d --name wifi-presence --restart unless-stopped --env-file .env -v "$PWD/config.yaml:/config/config.yaml:ro" -v "$PWD/data:/data" ghcr.io/darek-margas/wifi-presence-mqtt:latest
 ```
 
 ## Updating
